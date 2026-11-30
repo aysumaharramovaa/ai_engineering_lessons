@@ -14,19 +14,33 @@ def path_yarat(adamin_adi, sheklin_formati):
     file_path = IMAGES_DIR / f'{adamin_adi}.{sheklin_formati}'
     return file_path
 
-def sekli_yukle(adamin_adi: str, sheklin_formati):
+def sekli_yukle(adamin_adi: str, sheklin_formati, **kwargs):
 #sheklin_formati = 'png'
 #adamin_adi = 'ali'
     url = f'{BASE_URL}{sheklin_formati}'
+    #kwargs = {
+    #   "size":256,
+    #  "rotate":0,
+    # "eyesVariant":"variant09"
+    #}
+    
+    params={
+    "seed": "Ali" 
+    }
+
+    for k,v in kwargs.items():
+        params[k] = v
+        params
 
     response = requests.get(
         url,    
-        params={
-            "send": adamin_adi.capitalize(),
-            "size":256,
-            "rotate":0,
-            "eyesVariant":"variant09"
-            }
+        params=params
+        #{
+        #    "send": adamin_adi.capitalize(),
+         #   "size":256,
+          #  "rotate":0,
+           # "eyesVariant":"variant09"
+           # }
     )
     return response
 
@@ -41,5 +55,7 @@ def shekli_save_et(response, file_path):
 shekli_save_et(response, file_path)
 
 #print(response)
-
 #print(path_yarat('ali' , 'png'))
+
+
+
